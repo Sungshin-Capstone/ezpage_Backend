@@ -3,10 +3,11 @@ from decimal import Decimal
 from django.conf import settings
 from django.core.cache import cache
 from datetime import datetime, timedelta
+import os                                           # 맨 위 import 줄에 추가
 
 class ExchangeRateService:
     BASE_URL = "https://www.koreaexim.go.kr/site/program/financial/exchangeJSON"
-    AUTH_KEY = "64gnpBzqaKlDucfSbJJyD04bsPbprTNv"
+    AUTH_KEY = os.getenv("EXCHANGE_API_KEY")            # 환율 API 키를 .env에서 읽기
     CACHE_KEY = "exchange_rates"
     CACHE_TIMEOUT = 3600  # 1시간
 
