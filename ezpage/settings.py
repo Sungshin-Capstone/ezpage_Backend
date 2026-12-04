@@ -24,12 +24,12 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/3.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = '%28^b6@6=4m@2t^0=f1(t)$&86ozlskz_73_8w(+#926m*4e)s'
+SECRET_KEY = os.getenv("SECRET_KEY", "dev-only-secret-key")   # .env에서 읽기
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.getenv("DEBUG", "False") == "True"                  # 기본은 꺼짐
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")  # 허용 주소 목록
 
 
 # Application definition
@@ -85,9 +85,8 @@ WSGI_APPLICATION = 'ezpage.wsgi.application'
 
 DATABASES = {
     'default': dj_database_url.config(
-        default=os.getenv("DATABASE_URL", "postgresql://ezpage_db_user:1jZzmiZAwfUC343LunDUh3AjZnMvPgKh@dpg-d0hf77juibrs739mcjcg-a.singapore-postgres.render.com/ezpage_db"),
+        default=os.getenv("DATABASE_URL", f"sqlite:///{BASE_DIR / 'db.sqlite3'}"),  # 없으면 로컬 SQLite
         conn_max_age=600,
-        ssl_require=True
     )
 }
 
